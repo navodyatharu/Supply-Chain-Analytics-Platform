@@ -1,0 +1,13 @@
+
+pandas
+numpy
+duckdb
+pyarrow
+matplotlib
+seaborn
+scipy
+jupyter
+ipykernel
+dbt-duckdb
+pytest
+python-dotenv
