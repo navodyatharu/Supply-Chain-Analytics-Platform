@@ -1,13 +1,7 @@
-
 pandas
-numpy
-duckdb
 pyarrow
-matplotlib
-seaborn
-scipy
-jupyter
-ipykernel
-dbt-duckdb
-pytest
+sqlalchemy
+psycopg2-binary
 python-dotenv
+minio
+pytest
