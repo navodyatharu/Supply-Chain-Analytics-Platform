@@ -1,0 +1,94 @@
+source:
+  name: DataCoSupplyChainDataset.csv
+  path: data/raw/DataCoSupplyChainDataset.csv
+  encoding: latin-1
+  expected_columns: 53
+  grain: one row per order item (Order Item Id)
+
+required_not_null:
+  - Order Id
+  - Order Item Id
+  - Customer Id
+  - Product Card Id
+  - order date (DateOrders)
+  - Order Item Quantity
+  - Sales
+  - Order Status
+  - Shipping Mode
+
+unique_key: Order Item Id
+
+columns:
+  # Personal data: removed before anything is stored for analytics
+  drop_pii:
+    - Customer Email
+    - Customer Fname
+    - Customer Lname
+    - Customer Password
+    - Customer Street
+  # No analytical value
+  drop_low_value:
+    - Product Description
+    - Product Image
+  keep:
+    - Type
+    - Days for shipping (real)
+    - Days for shipment (scheduled)
+    - Benefit per order
+    - Sales per customer
+    - Delivery Status
+    - Late_delivery_risk
+    - Category Id
+    - Category Name
+    - Customer City
+    - Customer Country
+    - Customer Id
+    - Customer Segment
+    - Customer State
+    - Customer Zipcode
+    - Department Id
+    - Department Name
+    - Latitude
+    - Longitude
+    - Market
+    - Order City
+    - Order Country
+    - Order Customer Id
+    - order date (DateOrders)
+    - Order Id
+    - Order Item Cardprod Id
+    - Order Item Discount
+    - Order Item Discount Rate
+    - Order Item Id
+    - Order Item Product Price
+    - Order Item Profit Ratio
+    - Order Item Quantity
+    - Sales
+    - Order Item Total
+    - Order Profit Per Order
+    - Order Region
+    - Order State
+    - Order Status
+    - Order Zipcode
+    - Product Card Id
+    - Product Category Id
+    - Product Name
+    - Product Price
+    - Product Status
+    - shipping date (DateOrders)
+    - Shipping Mode
+
+# Known only after an order ships. Never use as features when predicting lateness (V2).
+post_order_outcome_columns:
+  - Delivery Status
+  - Late_delivery_risk
+  - Days for shipping (real)
+  - shipping date (DateOrders)
+
+row_rules:
+  missing_required_key: quarantine
+  duplicate_order_item_id: quarantine
+  shipping_date_before_order_date: quarantine
+  negative_quantity: quarantine
+  canceled_orders: keep in Silver with a flag, exclude from shipping-performance metrics
+  
